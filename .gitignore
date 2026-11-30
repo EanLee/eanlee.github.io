@@ -15,7 +15,12 @@ pnpm-debug.log*
 
 # environment variables
 .env
+.env.local
 .env.production
+
+# Google Cloud / SEO credentials (never commit)
+gcp-credentials.json
+*-service-account*.json
 
 # macOS-specific files
 .DS_Store

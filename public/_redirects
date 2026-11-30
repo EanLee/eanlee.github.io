@@ -9,16 +9,16 @@
 # ── 舊搜尋端點 ────────────────────────────────────────────────────────
 /search-index.json / 301
 
-# ── 文章：/post/{舊分類}/{slug}/ → /post/software/{slug}/ ────────────
+# ── 文章：/post/{舊分類}/{slug}/ → 最終定稿 URL（消除雙跳）────────────
 # test
-/post/test/talking-testing-report/ /post/software/talking-testing-report/ 301
-/post/test/what-does-load-testing-do/ /post/software/what-does-load-testing-do/ 301
+/post/test/talking-testing-report/ /post/software/performance-load-stress-testing-and-reporting/ 301
+/post/test/what-does-load-testing-do/ /post/software/performance-load-stress-testing-and-reporting/ 301
 /post/test/fluent-assertions-object-graph-comparison/ /post/software/fluent-assertions-object-graph-comparison/ 301
 # develop
-/post/develop/di-service-provider-httpcontextaccessor/ /post/software/di-service-provider-httpcontextaccessor/ 301
+/post/develop/di-service-provider-httpcontextaccessor/ /post/software/aspnet-core-di-dynamic-injection-and-clean-architecture-encapsulation/ 301
 /post/develop/ef-core-cli-note/ /post/software/ef-core-cli-note/ 301
-/post/develop/di-encapsulate-service-and-use-external-parameters/ /post/software/di-encapsulate-service-and-use-external-parameters/ 301
-/post/develop/dfcore-dbcontext-hasqueryfilter/ /post/software/dfcore-dbcontext-hasqueryfilter/ 301
+/post/develop/di-encapsulate-service-and-use-external-parameters/ /post/software/aspnet-core-di-dynamic-injection-and-clean-architecture-encapsulation/ 301
+/post/develop/dfcore-dbcontext-hasqueryfilter/ /post/software/efcore-hasqueryfilter-and-savechanges-interceptor-guide/ 301
 /post/develop/develop-assistant-chatgpt/ /post/software/develop-assistant-chatgpt/ 301
 /post/develop/dotnet-ef-sqlserver/ /post/software/dotnet-ef-sqlserver/ 301
 /post/develop/post-redirect-get/ /post/software/post-redirect-get/ 301
@@ -44,7 +44,7 @@
 /post/troubleshooting/http-response-status-unexpected-note/ /post/software/http-response-status-unexpected-note/ 301
 # nouns
 /post/nouns/problem-and-solution-domain/ /post/software/problem-and-solution-domain/ 301
-/post/nouns/redundancy/ /post/software/redundancy/ 301
+/post/nouns/redundancy/ /post/software/high-availability-spof-and-redundancy/ 301
 # pattern
 /post/pattern/producer-consumers/ /post/software/talking-pattern-producer-consumers/ 301
 # experiences
@@ -52,23 +52,101 @@
 /post/experiences/unexpected-request/ /post/software/unexpected-request/ 301
 # projectmanagement → management
 /post/projectmanagement/concepts-of-project-management-from-elimination-games/ /post/management/concepts-of-project-management-from-elimination-games/ 301
-# 特殊：含 .md 副檔名
+# 特殊：含 .md 副檔名與舊 slug 修正
 /post/software/the-importance-of-log-design-and-troubleshooting/log-and-error-handling-the-foundation-of-buildin-observable-systems.md /post/software/log-and-error-handling-the-foundation-of-buildin-observable-systems/ 301
-# 舊命名修正
-/post/software/dfcore-dbcontext-hasqueryfilter/ /post/software/efcore-dbcontext-hasqueryfilter/ 301
+/post/software/the-importance-of-log-design-and-troubleshooting/ /post/software/log-and-error-handling-the-foundation-of-buildin-observable-systems/ 301
+/post/software/the-importance-of-log-design-and-troubleshooting /post/software/log-and-error-handling-the-foundation-of-buildin-observable-systems/ 301
+/post/software/dfcore-dbcontext-hasqueryfilter/ /post/software/efcore-hasqueryfilter-and-savechanges-interceptor-guide/ 301
+/post/software/dfcore-dbcontext-hasqueryfilter /post/software/efcore-hasqueryfilter-and-savechanges-interceptor-guide/ 301
 
-# ── Series 頁面 ───────────────────────────────────────────────────────
+# ── Cloudflare Pages 301 Redirect Rules（合併為支柱文章 P1–P4）────────
+# P1: Merge SPOF and Redundancy into single pillar article
+/post/software/redundancy/ /post/software/high-availability-spof-and-redundancy/ 301
+/post/software/redundancy  /post/software/high-availability-spof-and-redundancy/ 301
+/post/software/spof/       /post/software/high-availability-spof-and-redundancy/ 301
+/post/software/spof        /post/software/high-availability-spof-and-redundancy/ 301
+/software/redundancy/      /post/software/high-availability-spof-and-redundancy/ 301
+/software/redundancy       /post/software/high-availability-spof-and-redundancy/ 301
+/software/spof/            /post/software/high-availability-spof-and-redundancy/ 301
+/software/spof             /post/software/high-availability-spof-and-redundancy/ 301
+/redundancy/               /post/software/high-availability-spof-and-redundancy/ 301
+/redundancy                /post/software/high-availability-spof-and-redundancy/ 301
+/spof/                     /post/software/high-availability-spof-and-redundancy/ 301
+/spof                      /post/software/high-availability-spof-and-redundancy/ 301
+
+# P2: Merge Load Testing and Performance Testing Report
+/post/software/what-does-load-testing-do/ /post/software/performance-load-stress-testing-and-reporting/ 301
+/post/software/what-does-load-testing-do  /post/software/performance-load-stress-testing-and-reporting/ 301
+/post/software/talking-testing-report/    /post/software/performance-load-stress-testing-and-reporting/ 301
+/post/software/talking-testing-report     /post/software/performance-load-stress-testing-and-reporting/ 301
+/software/what-does-load-testing-do/      /post/software/performance-load-stress-testing-and-reporting/ 301
+/software/what-does-load-testing-do       /post/software/performance-load-stress-testing-and-reporting/ 301
+/software/talking-testing-report/         /post/software/performance-load-stress-testing-and-reporting/ 301
+/software/talking-testing-report          /post/software/performance-load-stress-testing-and-reporting/ 301
+/what-does-load-testing-do/               /post/software/performance-load-stress-testing-and-reporting/ 301
+/what-does-load-testing-do                /post/software/performance-load-stress-testing-and-reporting/ 301
+/talking-testing-report/                  /post/software/performance-load-stress-testing-and-reporting/ 301
+/talking-testing-report                   /post/software/performance-load-stress-testing-and-reporting/ 301
+
+# P3: Merge ASP.NET Core DI dynamic injection and encapsulation
+/post/software/di-service-provider-httpcontextaccessor/       /post/software/aspnet-core-di-dynamic-injection-and-clean-architecture-encapsulation/ 301
+/post/software/di-service-provider-httpcontextaccessor        /post/software/aspnet-core-di-dynamic-injection-and-clean-architecture-encapsulation/ 301
+/post/software/di-encapsulate-service-and-use-external-parameters/ /post/software/aspnet-core-di-dynamic-injection-and-clean-architecture-encapsulation/ 301
+/post/software/di-encapsulate-service-and-use-external-parameters  /post/software/aspnet-core-di-dynamic-injection-and-clean-architecture-encapsulation/ 301
+/software/di-service-provider-httpcontextaccessor/            /post/software/aspnet-core-di-dynamic-injection-and-clean-architecture-encapsulation/ 301
+/software/di-service-provider-httpcontextaccessor             /post/software/aspnet-core-di-dynamic-injection-and-clean-architecture-encapsulation/ 301
+/software/di-encapsulate-service-and-use-external-parameters/ /post/software/aspnet-core-di-dynamic-injection-and-clean-architecture-encapsulation/ 301
+/software/di-encapsulate-service-and-use-external-parameters  /post/software/aspnet-core-di-dynamic-injection-and-clean-architecture-encapsulation/ 301
+/di-service-provider-httpcontextaccessor/                     /post/software/aspnet-core-di-dynamic-injection-and-clean-architecture-encapsulation/ 301
+/di-service-provider-httpcontextaccessor                      /post/software/aspnet-core-di-dynamic-injection-and-clean-architecture-encapsulation/ 301
+/di-encapsulate-service-and-use-external-parameters/          /post/software/aspnet-core-di-dynamic-injection-and-clean-architecture-encapsulation/ 301
+/di-encapsulate-service-and-use-external-parameters           /post/software/aspnet-core-di-dynamic-injection-and-clean-architecture-encapsulation/ 301
+
+# P4: Merge EF Core HasQueryFilter and SaveChangesInterceptor into single data protection guide
+/post/software/efcore-dbcontext-hasqueryfilter/                    /post/software/efcore-hasqueryfilter-and-savechanges-interceptor-guide/ 301
+/post/software/efcore-dbcontext-hasqueryfilter                     /post/software/efcore-hasqueryfilter-and-savechanges-interceptor-guide/ 301
+/post/software/efcore-savechanges-interceptor-soft-delete-and-audit/ /post/software/efcore-hasqueryfilter-and-savechanges-interceptor-guide/ 301
+/post/software/efcore-savechanges-interceptor-soft-delete-and-audit  /post/software/efcore-hasqueryfilter-and-savechanges-interceptor-guide/ 301
+/software/efcore-dbcontext-hasqueryfilter/                         /post/software/efcore-hasqueryfilter-and-savechanges-interceptor-guide/ 301
+/software/efcore-dbcontext-hasqueryfilter                          /post/software/efcore-hasqueryfilter-and-savechanges-interceptor-guide/ 301
+/efcore-dbcontext-hasqueryfilter/                                  /post/software/efcore-hasqueryfilter-and-savechanges-interceptor-guide/ 301
+/efcore-dbcontext-hasqueryfilter                                   /post/software/efcore-hasqueryfilter-and-savechanges-interceptor-guide/ 301
+/software/efcore-savechanges-interceptor-soft-delete-and-audit/    /post/software/efcore-hasqueryfilter-and-savechanges-interceptor-guide/ 301
+/software/efcore-savechanges-interceptor-soft-delete-and-audit     /post/software/efcore-hasqueryfilter-and-savechanges-interceptor-guide/ 301
+/efcore-savechanges-interceptor-soft-delete-and-audit/             /post/software/efcore-hasqueryfilter-and-savechanges-interceptor-guide/ 301
+/efcore-savechanges-interceptor-soft-delete-and-audit              /post/software/efcore-hasqueryfilter-and-savechanges-interceptor-guide/ 301
+
+# ── Series 頁面與舊 Epic 中文路由 ────────────────────────────────────
 /series/持續優化程式碼品質/ / 301
 /series/縮網址服務實作記錄/ /series/side-project/ 301
 /series/series/build-automated-deploy/ /series/build-automated-deploy/ 301
 /series/series/flexibly-use-docker /series/flexibly-use-docker/ 301
 /series/series/flexibly-use-docker/ /series/flexibly-use-docker/ 301
+/series/series/side-project/ /series/side-project/ 301
+/series/series/side-project  /series/side-project/ 301
 /software/series/message-queue/ /series/message-queue/ 301
 /software/series/build-automated-deploy/ /series/build-automated-deploy/ 301
 /software/series/side-project/ /series/side-project/ 301
+/software/series/flexibly-use-docker/ /series/flexibly-use-docker/ 301
+/software/series/flexibly-use-docker  /series/flexibly-use-docker/ 301
 
-# ── 舊 /post/series/* 路徑（含有無 trailing slash）────────────────────
-# 特殊：slug 已重命名，須在 wildcard 之前
+# 舊 EpicLayout JSON-LD 產生的中文路由
+/軟體開發/ /software/ 301
+/軟體開發  /software/ 301
+/管理經驗/ /management/ 301
+/管理經驗  /management/ 301
+/自我成長/ /growth/ 301
+/自我成長  /growth/ 301
+/閱讀心得/ /reading/ 301
+/閱讀心得  /reading/ 301
+
+# ── 已被搜尋引擎收錄的歷史 .md 斷裂連結（空白以 %20 編碼）──────────────
+/post/software/system-loading-limit-reroute/淺談壓力測試、負載測試到底要做什麼.md /post/software/performance-load-stress-testing-and-reporting/ 301
+/post/software/performance-load-stress-testing-and-reporting/聊聊架構%20-%20從單點故障%20(spof)%20到系統冗餘%20(redundancy)%20的實踐與權衡.md /post/software/high-availability-spof-and-redundancy/ 301
+/post/software/talking-writing-unit-tests/聊聊架構%20-%20從單點故障%20(spof)%20到系統冗餘%20(redundancy)%20的實踐與權衡.md /post/software/high-availability-spof-and-redundancy/ 301
+/post/software/aspnet-core-di-dynamic-injection-and-clean-architecture-encapsulation/聊聊架構%20-%20從單點故障%20(spof)%20到系統冗餘%20(redundancy)%20的實踐與權衡.md /post/software/high-availability-spof-and-redundancy/ 301
+
+# ── 舊 /post/series/* 靜態特殊轉址（必須排在 wildcard * 之前）──────────
 /post/series/build_automated_deploy/build-ci-cd-from-scratch  /post/software/series/build-automated-deploy/build-ci-cd-from-scratch/ 301
 /post/series/build_automated_deploy/cicd_concept/             /post/software/series/build-automated-deploy/cicd_concept/ 301
 /post/series/build_automated_deploy/cicd_concept              /post/software/series/build-automated-deploy/cicd_concept/ 301
@@ -76,43 +154,8 @@
 /post/series/build_automated_deploy/container_intro           /post/software/series/build-automated-deploy/container-intro/ 301
 /post/series/message-queue/foreword/                          /post/software/series/message-queue/build-mq-foreword/ 301
 /post/series/message-queue/foreword                           /post/software/series/message-queue/build-mq-foreword/ 301
-# 通用 wildcard：/post/series/* → /post/software/series/*（含有無 trailing slash）
-/post/series/*  /post/software/series/:splat  301
 
-# Cloudflare Pages 301 Redirect Rules
-# P1: Merge SPOF and Redundancy into single pillar article
-/software/redundancy/    /software/high-availability-spof-and-redundancy/ 301
-/software/redundancy     /software/high-availability-spof-and-redundancy/ 301
-/software/spof/          /software/high-availability-spof-and-redundancy/ 301
-/software/spof           /software/high-availability-spof-and-redundancy/ 301
-/redundancy/             /software/high-availability-spof-and-redundancy/ 301
-/redundancy              /software/high-availability-spof-and-redundancy/ 301
-/spof/                   /software/high-availability-spof-and-redundancy/ 301
-/spof                    /software/high-availability-spof-and-redundancy/ 301
-# P2: Merge Load Testing and Performance Testing Report
-/software/what-does-load-testing-do/    /software/performance-load-stress-testing-and-reporting/ 301
-/software/what-does-load-testing-do     /software/performance-load-stress-testing-and-reporting/ 301
-/software/talking-testing-report/       /software/performance-load-stress-testing-and-reporting/ 301
-/software/talking-testing-report        /software/performance-load-stress-testing-and-reporting/ 301
-/what-does-load-testing-do/             /software/performance-load-stress-testing-and-reporting/ 301
-/what-does-load-testing-do              /software/performance-load-stress-testing-and-reporting/ 301
-/talking-testing-report/                /software/performance-load-stress-testing-and-reporting/ 301
-/talking-testing-report                 /software/performance-load-stress-testing-and-reporting/ 301
-# P3: Merge ASP.NET Core DI dynamic injection and encapsulation
-/software/di-service-provider-httpcontextaccessor/       /software/aspnet-core-di-dynamic-injection-and-clean-architecture-encapsulation/ 301
-/software/di-service-provider-httpcontextaccessor        /software/aspnet-core-di-dynamic-injection-and-clean-architecture-encapsulation/ 301
-/software/di-encapsulate-service-and-use-external-parameters/ /software/aspnet-core-di-dynamic-injection-and-clean-architecture-encapsulation/ 301
-/software/di-encapsulate-service-and-use-external-parameters  /software/aspnet-core-di-dynamic-injection-and-clean-architecture-encapsulation/ 301
-/di-service-provider-httpcontextaccessor/                /software/aspnet-core-di-dynamic-injection-and-clean-architecture-encapsulation/ 301
-/di-service-provider-httpcontextaccessor                 /software/aspnet-core-di-dynamic-injection-and-clean-architecture-encapsulation/ 301
-/di-encapsulate-service-and-use-external-parameters/     /software/aspnet-core-di-dynamic-injection-and-clean-architecture-encapsulation/ 301
-/di-encapsulate-service-and-use-external-parameters      /software/aspnet-core-di-dynamic-injection-and-clean-architecture-encapsulation/ 301
-# P4: Merge EF Core HasQueryFilter and SaveChangesInterceptor into single data protection guide
-/software/efcore-dbcontext-hasqueryfilter/                   /software/efcore-hasqueryfilter-and-savechanges-interceptor-guide/ 301
-/software/efcore-dbcontext-hasqueryfilter                    /software/efcore-hasqueryfilter-and-savechanges-interceptor-guide/ 301
-/efcore-dbcontext-hasqueryfilter/                            /software/efcore-hasqueryfilter-and-savechanges-interceptor-guide/ 301
-/efcore-dbcontext-hasqueryfilter                             /software/efcore-hasqueryfilter-and-savechanges-interceptor-guide/ 301
-/software/efcore-savechanges-interceptor-soft-delete-and-audit/ /software/efcore-hasqueryfilter-and-savechanges-interceptor-guide/ 301
-/software/efcore-savechanges-interceptor-soft-delete-and-audit  /software/efcore-hasqueryfilter-and-savechanges-interceptor-guide/ 301
-/efcore-savechanges-interceptor-soft-delete-and-audit/       /software/efcore-hasqueryfilter-and-savechanges-interceptor-guide/ 301
-/efcore-savechanges-interceptor-soft-delete-and-audit        /software/efcore-hasqueryfilter-and-savechanges-interceptor-guide/ 301
+# ── 動態萬用字元轉址（必須置於所有靜態規則之後）──────────────────────
+/series/series/* /series/:splat 301
+/post/series/build_automated_deploy/* /post/software/series/build-automated-deploy/:splat 301
+/post/series/* /post/software/series/:splat 301
