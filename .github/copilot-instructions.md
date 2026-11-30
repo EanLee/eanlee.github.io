@@ -1,1 +1,2 @@
 - 所有的 commit 依 原子性與 SRP 的原則, 使用 zh-tw 進行 Conventional Commits
+- 嚴禁直接修改、新增或刪除 `src/content/blog/**` 下的文章內容與 frontmatter（文章為外部寫作專案匯入之單向產物；若有優化建議請僅輸出建議清單）
