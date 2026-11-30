@@ -12,10 +12,14 @@ import remarkRemoveMd from "./remark-adjust-md-link.mjs";
 import { remarkReadingTime } from "./remark-reading-time.mjs";
 import { remarkChatDialogue } from "./remark-chat-dialogue.mjs";
 import { customLanguages } from "./shiki-languages.mjs";
+import { getExcludedSitemapPathnames, getPostLastmodMap } from "./scripts/seo/lib/posts.mjs";
 
 import robotsTxt from "astro-robots-txt";
 
 import tailwind from "@astrojs/tailwind";
+
+const postLastmodMap = getPostLastmodMap("https://eandev.com");
+const excludedSitemapPaths = getExcludedSitemapPathnames();
 
 // https://astro.build/config
 export default defineConfig({
@@ -26,10 +30,24 @@ export default defineConfig({
     defaultStrategy: "hover",
   },
   integrations: [
-    sitemap(),
+    sitemap({
+      filter(page) {
+        const pathname = decodeURIComponent(new URL(page).pathname).toLowerCase();
+        const normalized = pathname.endsWith("/") ? pathname : `${pathname}/`;
+        return !excludedSitemapPaths.has(normalized);
+      },
+      serialize(item) {
+        const lastmod = postLastmodMap.get(item.url);
+        if (lastmod) {
+          item.lastmod = lastmod;
+        }
+        return item;
+      },
+    }),
     robotsTxt({
       policy: [
-        { userAgent: "*", allow: "/" },
+        { userAgent: "*", allow: "/", disallow: "/cdn-cgi/" },
+        { userAgent: "OAI-SearchBot", allow: "/" },
         { userAgent: "GPTBot", allow: "/" },
         { userAgent: "ClaudeBot", allow: "/" },
         { userAgent: "Google-Extended", allow: "/" },

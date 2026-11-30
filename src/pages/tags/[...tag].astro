@@ -6,7 +6,7 @@ import Footer from "../../components/Footer.astro";
 import Tags from "../../components/widget/tags.astro";
 import Clock from "@lucide/astro/icons/clock";
 import { calculateReadingTime, formatReadingTime } from "../../utils/readingTime";
-import { SITE_TITLE, SITE_DESCRIPTION } from "../../consts";
+import { SITE_TITLE } from "../../consts";
 
 export async function getStaticPaths() {
   const posts = await getCollection("blog");
@@ -42,8 +42,10 @@ const originalTag = posts
   .flatMap(post => post.data.tags || [])
   .find(t => t.toLowerCase() === tag) || tag || '';
 
-// 頁面標題
+// 頁面標題與索引控制（文章數少於 3 篇視為薄內容頁，設為 noindex）
 const pageTitle = `${originalTag} (${filteredPosts.length})`;
+const isThinTag = filteredPosts.length < 3;
+const tagDescription = `探索所有標記為「${originalTag}」的技術與實戰文章，共 ${filteredPosts.length} 篇。`;
 
 // 標籤主題色（橙紅色系）
 const accentColor = "#ff6b6b";
@@ -71,7 +73,7 @@ const tagJsonLd = {
 <!doctype html>
 <html lang="zh-TW">
   <head>
-    <BaseHead title={pageTitle + " - " + SITE_TITLE} description={SITE_DESCRIPTION} />
+    <BaseHead title={pageTitle + " - " + SITE_TITLE} description={tagDescription} noindex={isThinTag} />
     <script is:inline type="application/ld+json" set:html={JSON.stringify(tagJsonLd)} />
   </head>
   <body>
