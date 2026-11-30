@@ -8,7 +8,11 @@
     "postinstall": "playwright install chromium",
     "build": "astro check && astro build && pagefind --site dist",
     "preview": "astro preview",
-    "astro": "astro"
+    "astro": "astro",
+    "seo:audit": "node scripts/seo/audit.mjs",
+    "seo:index": "node scripts/seo/index-notify.mjs",
+    "seo:inspect": "node scripts/seo/inspect-index.mjs",
+    "seo:review": "node scripts/seo/monthly-review.mjs"
   },
   "dependencies": {
     "@astrojs/check": "^0.9.4",
